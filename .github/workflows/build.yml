@@ -1,0 +1,33 @@
+name: Build Cursed Realm for PSP
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/pspdev/pspdev:latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Configure PSP project
+        run: psp-cmake -S . -B build
+
+      - name: Compile and package EBOOT.PBP
+        run: |
+          cmake --build build --parallel
+          mkdir -p output
+          find build -type f -name EBOOT.PBP -exec cp {} output/EBOOT.PBP \;
+          test -s output/EBOOT.PBP
+
+      - name: Upload playable PSP build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cursed-Realm-EBOOT
+          path: output/EBOOT.PBP
+          if-no-files-found: error
+          retention-days: 30
