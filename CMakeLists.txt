@@ -8,6 +8,7 @@ target_link_libraries(cursed_realm PRIVATE
     pspdebug
     pspdisplay
     pspctrl
+    pspge
 )
 
 create_pbp_file(
