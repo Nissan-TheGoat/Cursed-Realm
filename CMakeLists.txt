@@ -4,9 +4,10 @@ project(cursed_realm C)
 
 add_executable(cursed_realm main.c)
 
+# GUM uses GU internally, so link GUM before GU for static-library resolution.
 target_link_libraries(cursed_realm PRIVATE
-    pspgu
     pspgum
+    pspgu
     pspge
     pspdisplay
     pspctrl
